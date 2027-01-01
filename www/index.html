@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebForge</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; padding: 20px; }
+    textarea { width: 100%; height: 220px; background: #1e293b; color: #e2e8f0; border: 1px solid #334155; border-radius: 10px; padding: 12px; box-sizing: border-box; }
+    button { margin-top: 12px; padding: 12px 18px; border: 0; border-radius: 10px; background: #22c55e; color: #052e16; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h2>ويب فورج - WebForge</h2>
+  <textarea id="code" placeholder="اكتب أو الصق كود HTML هنا..."></textarea>
+  <button onclick="downloadHtml()">تنزيل ملف HTML</button>
+  <script>
+    function downloadHtml() {
+      const blob = new Blob([document.getElementById('code').value], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'webforge-app.html';
+      a.click();
+    }
+  </script>
+</body>
+</html>
